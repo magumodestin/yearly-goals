@@ -1,0 +1,481 @@
+/* ========== home.css - Yearly Goals - FULL FILE ========== */
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #ffffff;
+  --text: #111111;
+  --border: #ddd;
+  --bar-bg: #ddd;
+  --input-bg: #ffffff;
+  --card: #e6f7f7;
+}
+
+body.dark {
+  --bg: #121212;
+  --text: #f1f1f1;
+  --border: #333;
+  --bar-bg: #333;
+  --input-bg: #1e1e1e;
+  --card: #143333;
+}
+
+/* ---------- BACKGROUND ON HTML = FULL SCREEN ON LAPTOP + PHONE ---------- */
+html {
+  min-height: 100%;
+  background-color: #e8f0ee;
+  background-image: url("imgs/background.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-attachment: fixed;
+}
+
+html,
+body {
+  overflow-x: hidden;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  max-width: 600px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 15px;
+  color: var(--text);
+  min-height: 100vh;
+  background: transparent;
+  image-rendering: -webkit-optimize-contrast;
+}
+
+/* Overlay on HTML so it covers full screen */
+html::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0);
+  z-index: -1;
+}
+
+body.dark::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: -1;
+}
+
+/* ---------- Top ---------- */
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: clamp(20px, 6vw, 28px);
+  flex: 1;
+  min-width: 0;
+  color: #111111;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+h1 svg {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+}
+
+.top-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.icon-top-btn {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text);
+  padding: 0;
+}
+
+/* login link looks the same as the round buttons */
+a.icon-top-btn {
+  text-decoration: none;
+}
+
+body.dark .icon-top-btn {
+  background: rgba(30, 30, 30, 0.9);
+}
+
+.icon-top-btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+#yearBadge {
+  display: inline-block;
+  background: #008080;
+  color: white;
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  margin-top: 8px;
+}
+
+/* ---------- Progress ---------- */
+#progress {
+  text-align: center;
+  font-weight: bold;
+  margin: 15px 0 10px;
+  color: #111111;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+#bar {
+  background: rgba(255, 255, 255, 0.9);
+  height: 12px;
+  border-radius: 6px;
+  overflow: hidden;
+  width: 100%;
+}
+
+#fill {
+  background: #008080;
+  height: 100%;
+  width: 0%;
+}
+
+/* ---------- Add ---------- */
+.add {
+  display: flex;
+  gap: 8px;
+  margin: 15px 0;
+  width: 100%;
+}
+
+input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  padding: 10px;
+  font-size: 16px;
+  background: var(--input-bg);
+  color: #111111;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+input[type="text"]::placeholder {
+  color: #666666;
+}
+
+button {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+button svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.btn-teal {
+  background: #008080;
+  color: white;
+  border: none;
+  padding: 11px 14px;
+  font-size: 16px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.btn-teal:hover {
+  background: #006666;
+}
+
+.btn-teal-outline {
+  background: rgba(255, 255, 255, 0.9);
+  color: #008080;
+  border: 1px solid #008080;
+  padding: 10px 14px;
+  font-size: 16px;
+  border-radius: 6px;
+  margin-top: 15px;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+
+body.dark .btn-teal-outline {
+  background: rgba(30, 30, 30, 0.9);
+  color: #4dd0d0;
+  border-color: #4dd0d0;
+}
+
+/* ---------- Goals List - WHITE CARD SO TEXT IS READABLE ---------- */
+ul {
+  list-style: none;
+  padding: 5px 12px;
+  margin: 0;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 12px;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  width: 100%;
+}
+
+li:last-child {
+  border-bottom: none;
+}
+
+li span {
+  flex: 1;
+  min-width: 0;
+  font-size: 17px;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  color: #111111;
+}
+
+li.done span {
+  text-decoration: line-through;
+  color: #777777;
+}
+
+li input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  accent-color: #008080;
+}
+
+li .edit-input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px;
+  font-size: 17px;
+  background: var(--input-bg);
+  color: #111111;
+  border: 2px solid #008080;
+  border-radius: 6px;
+  outline: none;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.icon-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.edit-btn svg {
+  stroke: #008080;
+}
+
+.save-btn svg {
+  stroke: #008080;
+}
+
+.del svg {
+  stroke: #e74c3c;
+}
+
+/* ---------- Celebration ---------- */
+#celebration {
+  display: none;
+  text-align: center;
+  background: var(--card);
+  border: 2px solid #008080;
+  border-radius: 12px;
+  padding: 20px 15px;
+  margin: 20px 0 10px;
+}
+
+#celebration.show {
+  display: block;
+}
+
+#celebration svg.trophy {
+  width: 56px;
+  height: 56px;
+  stroke: #008080;
+}
+
+#celebration h2 {
+  margin: 10px 0 5px;
+  font-size: 22px;
+  color: #111111;
+}
+
+#celebration p {
+  margin: 0 0 15px;
+  color: #555555;
+}
+
+#celebration .btn-teal {
+  margin: 0 auto;
+}
+
+/* ---------- History Modal ---------- */
+#historyModal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 100;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+#historyModal.open {
+  display: flex;
+}
+
+.history-box {
+  background: var(--bg);
+  color: var(--text);
+  width: 100%;
+  max-width: 600px;
+  max-height: 85vh;
+  overflow-y: auto;
+  border-radius: 16px 16px 0 0;
+  padding: 20px 15px;
+}
+
+.history-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.history-year {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  margin: 12px 0;
+}
+
+.history-year h3 {
+  margin: 0 0 8px;
+}
+
+.history-year p {
+  margin: 4px 0;
+  font-size: 15px;
+}
+
+.history-year p.done {
+  text-decoration: line-through;
+  color: gray;
+}
+
+.history-note {
+  font-size: 13px;
+  color: gray;
+  text-align: center;
+  margin-top: 12px;
+}
+
+/* ---------- DARK MODE - TEXT COLORS ---------- */
+body.dark h1,
+body.dark #progress {
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+body.dark ul {
+  background: rgba(20, 20, 20, 0.85);
+}
+
+body.dark li span {
+  color: #ffffff;
+}
+
+body.dark li.done span {
+  color: #aaaaaa;
+}
+
+body.dark input[type="text"] {
+  color: #ffffff;
+}
+
+body.dark input[type="text"]::placeholder {
+  color: #aaaaaa;
+}
+
+body.dark #bar {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+body.dark #celebration h2 {
+  color: #ffffff;
+}
+
+body.dark #celebration p {
+  color: #cccccc;
+}
+
+/* ---------- Small Phones ---------- */
+@media (max-width: 400px) {
+  body {
+    padding: 12px;
+  }
+  .add {
+    flex-direction: column;
+  }
+  .btn-teal {
+    width: 100%;
+  }
+  .btn-teal-outline {
+    width: 100%;
+  }
+  h1 {
+    font-size: 21px;
+  }
+}
+
+/* ---------- LAPTOP / DESKTOP: USE LANDSCAPE IMAGE ---------- */
+@media (min-width: 768px) {
+  html {
+    background-image: url("imgs/background-desktop.png");
+    background-size: cover;
+    background-position: center center;
+  }
+}

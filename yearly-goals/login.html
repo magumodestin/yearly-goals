@@ -1,0 +1,251 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="home.css" />
+    <title>Login - Yearly Goals</title>
+    <style>
+      .back-home {
+        display: inline-block;
+        margin-bottom: 10px;
+        color: #008080;
+        font-weight: bold;
+        text-decoration: none;
+        text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+      }
+
+      /* ---------- FLIP CARD ---------- */
+      .flip-container {
+        perspective: 1000px;
+        margin-top: 25px;
+      }
+
+      .flipper {
+        display: grid; /* both faces share one cell so height matches */
+        transition: transform 0.7s;
+        transform-style: preserve-3d;
+      }
+
+      .flip-container.flipped .flipper {
+        transform: rotateY(180deg);
+      }
+
+      .face {
+        grid-area: 1 / 1;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 12px;
+        padding: 22px 20px;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+      }
+
+      .face.back {
+        transform: rotateY(180deg);
+      }
+
+      .face h2 {
+        margin: 0 0 15px;
+        color: #111111;
+        text-align: center;
+      }
+
+      .face input {
+        display: block;
+        width: 100%;
+        margin-bottom: 10px;
+        padding: 10px;
+        font-size: 16px;
+        color: #111111;
+        background: #ffffff;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+      }
+
+      .face .btn-teal {
+        width: 100%;
+      }
+
+      .switch {
+        text-align: center;
+        margin-top: 14px;
+        color: #008080;
+        cursor: pointer;
+        font-size: 15px;
+      }
+
+      .switch:hover {
+        text-decoration: underline;
+      }
+
+      .msg {
+        text-align: center;
+        margin-top: 10px;
+        color: #e74c3c;
+        min-height: 20px;
+        font-size: 14px;
+      }
+
+      .msg.ok {
+        color: #008080;
+      }
+    </style>
+  </head>
+  <body>
+    <a href="home.html" class="back-home">&larr; Back to goals</a>
+
+    <div class="flip-container" id="flipContainer">
+      <div class="flipper">
+        <!-- FRONT: LOGIN -->
+        <div class="face front" id="frontFace">
+          <h2>Login</h2>
+          <input
+            id="loginEmail"
+            type="email"
+            placeholder="Email"
+            autocomplete="email"
+          />
+          <input
+            id="loginPassword"
+            type="password"
+            placeholder="Password"
+            autocomplete="current-password"
+          />
+          <button class="btn-teal" id="loginBtn">Login</button>
+          <div class="switch" id="goRegister">No account? Register</div>
+          <div class="msg" id="loginMsg"></div>
+        </div>
+
+        <!-- BACK: REGISTER -->
+        <div class="face back" id="backFace">
+          <h2>Register</h2>
+          <input
+            id="regEmail"
+            type="email"
+            placeholder="Email"
+            autocomplete="email"
+          />
+          <input
+            id="regPassword"
+            type="password"
+            placeholder="Password (min 6 characters)"
+            autocomplete="new-password"
+          />
+          <input
+            id="regConfirm"
+            type="password"
+            placeholder="Confirm password"
+            autocomplete="new-password"
+          />
+          <button class="btn-teal" id="registerBtn">Create account</button>
+          <div class="switch" id="goLogin">Have an account? Login</div>
+          <div class="msg" id="regMsg"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabaseClient.js"></script>
+    <script>
+      const $ = (id) => document.getElementById(id);
+
+      // True only if supabaseClient.js loaded and has valid keys
+      let dbReady = false;
+      try {
+        dbReady = !!db.auth;
+      } catch (e) {
+        dbReady = false; // supabaseClient.js failed (bad URL / key)
+      }
+      const SETUP_MSG =
+        "Supabase is not set up. Add your Project URL and anon key in supabaseClient.js, then press F12 > Console to check for errors.";
+
+      function setMsg(el, text, ok) {
+        el.textContent = text;
+        el.className = "msg" + (ok ? " ok" : "");
+      }
+
+      // ---------- FLIP ----------
+      function showFace(face) {
+        const flipped = face === "register";
+        $("flipContainer").classList.toggle("flipped", flipped);
+        // hide the unseen side from keyboard / screen readers
+        $("frontFace").inert = flipped;
+        $("backFace").inert = !flipped;
+        setMsg($("loginMsg"), "");
+        setMsg($("regMsg"), "");
+      }
+      $("backFace").inert = true; // login is showing first
+
+      $("goRegister").onclick = () => showFace("register");
+      $("goLogin").onclick = () => showFace("login");
+
+      // ---------- LOGIN ----------
+      $("loginBtn").onclick = async () => {
+        if (!dbReady) return setMsg($("loginMsg"), SETUP_MSG);
+        const email = $("loginEmail").value.trim();
+        const password = $("loginPassword").value;
+        if (!email || !password)
+          return setMsg($("loginMsg"), "Enter your email and password.");
+
+        $("loginBtn").disabled = true;
+        const { error } = await db.auth.signInWithPassword({ email, password });
+        $("loginBtn").disabled = false;
+
+        if (error) return setMsg($("loginMsg"), error.message);
+        location.href = "home.html";
+      };
+
+      // ---------- REGISTER ----------
+      $("registerBtn").onclick = async () => {
+        if (!dbReady) return setMsg($("regMsg"), SETUP_MSG);
+        const email = $("regEmail").value.trim();
+        const password = $("regPassword").value;
+        const confirm = $("regConfirm").value;
+
+        if (!email) return setMsg($("regMsg"), "Enter your email.");
+        if (password.length < 6)
+          return setMsg($("regMsg"), "Password must be 6+ characters.");
+        if (password !== confirm)
+          return setMsg($("regMsg"), "Passwords do not match.");
+
+        $("registerBtn").disabled = true;
+        const { data, error } = await db.auth.signUp({ email, password });
+        $("registerBtn").disabled = false;
+
+        if (error) return setMsg($("regMsg"), error.message);
+
+        if (!data.session) {
+          // Email confirmation is ON in Supabase
+          setMsg(
+            $("regMsg"),
+            "Account created! Check your email to confirm, then log in.",
+            true,
+          );
+          return;
+        }
+        location.href = "home.html";
+      };
+
+      // Enter key submits the visible form
+      ["loginEmail", "loginPassword"].forEach((id) =>
+        $(id).addEventListener("keypress", (e) => {
+          if (e.key === "Enter") $("loginBtn").click();
+        }),
+      );
+      ["regEmail", "regPassword", "regConfirm"].forEach((id) =>
+        $(id).addEventListener("keypress", (e) => {
+          if (e.key === "Enter") $("registerBtn").click();
+        }),
+      );
+
+      // Already logged in? Go straight to the app. (Runs last so a
+      // Supabase problem can never stop the flip from working.)
+      if (dbReady) {
+        db.auth.getSession().then(({ data }) => {
+          if (data.session) location.href = "home.html";
+        });
+      }
+    </script>
+  </body>
+</html>
